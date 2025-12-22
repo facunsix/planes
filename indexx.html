@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>🚀 Tu Página Web | Facundo Esteche - Desarrollo Web</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* RESET Y VARIABLES */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #3B82F6;
+      --primary-light: #60A5FA;
+      --secondary: #8B5CF6;
+      --accent: #10B981;
+      --light-bg: #FFFFFF;
+      --light-bg-2: #F8FAFC;
+      --light-bg-3: #F1F5F9;
+      --text-dark: #1F2937;
+      --text-medium: #4B5563;
+      --text-light: #6B7280;
+      --border: #E5E7EB;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-light: 0 2px 6px rgba(0, 0, 0, 0.05);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --transition: all 0.3s ease;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--light-bg);
+      color: var(--text-dark);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* TIPOGRAFÍA PARA MÓVIL */
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--text-dark);
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-medium);
+      margin-bottom: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 100%;
+      padding: 0 1.25rem;
+    }
+
+    /* HEADER MÓVIL */
+    .mobile-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-light);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .logo-text {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text-dark);
+    }
+
+    .logo-text span {
+      color: var(--primary);
+    }
+
+    /* BOTONES MÓVIL */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      width: 100%;
+      text-align: center;
+      margin: 0.5rem 0;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.25);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-small {
+      padding: 0.7rem 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    main {
+      padding-top: 5rem;
+      padding-bottom: 2rem;
+    }
+
+    section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-child {
+      border-bottom: none;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      text-align: center;
+      background: linear-gradient(135deg, var(--light-bg-2), var(--light-bg-3));
+      border-radius: 0 0 30px 30px;
+      padding: 2.5rem 1.25rem 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), #34D399);
+      color: white;
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-light);
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      color: var(--text-medium);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    /* CARACTERÍSTICAS */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--light-bg);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-light);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* PLANES Y PRECIOS */
+    .planes-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .planes-subtitle {
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+
+    .plan-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .plan-card {
+      background: var(--light-bg);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      min-width: 280px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .plan-card.popular {
+      border: 2px solid var(--primary);
+      background: linear-gradient(135deg, #F0F9FF, #E0F2FE);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--secondary), #A78BFA);
+      color: white;
+      padding: 0.4rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      box-shadow: var(--shadow-light);
+    }
+
+    .plan-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 1rem 0;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+
+    .plan-features li {
+      padding: 0.6rem 0;
+      padding-left: 1.75rem;
+      position: relative;
+    }
+
+    .plan-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .plan-note {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* ENTREGA Y FORMA DE TRABAJO */
+    .entrega-forma-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .entrega-card, .forma-card {
+      background: var(--light-bg-2);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+    }
+
+    .card-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, var(--accent), #34D399);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .entrega-card ul, .forma-card ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .entrega-card li, .forma-card li {
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .entrega-card li::before, .forma-card li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    /* CONTACTO */
+    .contacto {
+      text-align: center;
+      background: linear-gradient(135deg, var(--light-bg-2), var(--light-bg-3));
+      border-radius: 30px 30px 0 0;
+      margin-top: 1rem;
+    }
+
+    .contacto-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .contacto-info {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .location {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: var(--light-bg-3);
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background: white;
+      border-radius: 50%;
+      color: var(--primary);
+      font-size: 1.2rem;
+      transition: var(--transition);
+      box-shadow: var(--shadow-light);
+    }
+
+    .social-link:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .footer-text {
+      color: var(--text-light);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    /* NAVEGACIÓN INFERIOR MÓVIL */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 0.75rem 0;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+      z-index: 999;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text-light);
+      font-size: 0.75rem;
+      padding: 0.5rem;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .nav-icon {
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* EFECTOS ESPECIALES MÓVIL */
+    .floating-cta {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      z-index: 998;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* MEJORAS DE TOUCH */
+    button, .btn, .nav-item, .social-link {
+      -webkit-user-select: none;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    /* OCULTAR SCROLLBAR EN ALGUNOS ELEMENTOS */
+    .plan-cards::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .plan-cards::-webkit-scrollbar-track {
+      background: var(--light-bg-3);
+    }
+
+    .plan-cards::-webkit-scrollbar-thumb {
+      background: var(--primary-light);
+      border-radius: 10px;
+    }
+
+    /* ANIMACIONES DE ENTRADA */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.5s ease forwards;
+    }
+
+    /* RESPONSIVE ADICIONAL */
+    @media (min-width: 480px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .hero-cta, .contacto-actions {
+        max-width: 400px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      
+      .features-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      
+      .plan-cards {
+        flex-direction: row;
+        justify-content: center;
+      }
+      
+      .plan-card {
+        min-width: 250px;
+      }
+    }
+
+    /* ESTILOS PARA IOS */
+    @supports (-webkit-touch-callout: none) {
+      .mobile-header {
+        padding-top: max(1rem, env(safe-area-inset-top));
+      }
+      
+      .mobile-nav {
+        padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+      }
+      
+      .floating-cta {
+        bottom: calc(80px + env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER MÓVIL -->
+  <header class="mobile-header">
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-code"></i>
+        </div>
+        <div class="logo-text">Facundo<span>Esteche</span></div>
+      </div>
+      <a href="#contacto" class="btn btn-small btn-outline" style="width: auto;">Contactar</a>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-badge">🚀 PROMOCIÓN ESPECIAL</div>
+      <h1>Tu Página Web Profesional</h1>
+      <p class="hero-subtitle">Diseño web moderno y optimizado para celulares que hará crecer tu negocio</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/5493764145766?text=Hola%20Facundo,%20quiero%20una%20página%20web%20para%20mi%20negocio" 
+           target="_blank" class="btn btn-whatsapp">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        <a href="#planes" class="btn btn-outline">
+          <i class="fas fa-gem"></i> Ver Planes
+        </a>
+      </div>
+    </section>
+
+    <!-- CARACTERÍSTICAS -->
+    <section>
+      <h2>¿Qué incluye tu web?</h2>
+      <div class="features-grid">
+        <div class="feature-card fade-in">
+          <div class="feature-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Adaptada a Celulares</h3>
+          <p>Se ve perfecto en cualquier dispositivo móvil</p>
+        </div>
+        
+        <div class="feature-card fade-in">
+          <div class="feature-icon">
+            <i class="fas fa-tachometer-alt"></i>
+          </div>
+          <h3>Panel de Admin</h3>
+          <p>Control total desde tu celular (en todos los planes)</p>
+        </div>
+        
+        <div class="feature-card fade-in">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Alta Velocidad</h3>
+          <p>Carga rápida para no perder visitas</p>
+        </div>
+        
+        <div class="feature-card fade-in">
+          <div class="feature-icon">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <h3>Ventas Online</h3>
+          <p>Recibe pedidos y pagos 24/7</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANES Y PRECIOS -->
+    <section id="planes">
+      <div class="planes-header">
+        <h2>Planes y Precios</h2>
+        <p class="planes-subtitle">Elige el paquete perfecto para tu negocio</p>
+      </div>
+      
+      <div class="plan-cards">
+        <!-- PLAN BÁSICO -->
+        <div class="plan-card">
+          <h3>Básico</h3>
+          <div class="plan-price">$215.000</div>
+          <ul class="plan-features">
+            <li>Página web profesional</li>
+            <li>Diseño personalizado</li>
+            <li>Optimizada para celular</li>
+            <li>Panel de admin básico</li>
+            <li>Formulario de contacto</li>
+          </ul>
+          <div class="plan-note">
+            <p><strong>Seña inicial:</strong> $21.000</p>
+            <p>Dominio y hosting aparte</p>
+          </div>
+          <a href="#contacto" class="btn btn-small">Elegir este plan</a>
+        </div>
+
+        <!-- PLAN INTERMEDIO -->
+        <div class="plan-card popular">
+          <div class="plan-badge">MÁS POPULAR</div>
+          <h3>Intermedio</h3>
+          <div class="plan-price">$360.000</div>
+          <ul class="plan-features">
+            <li>Catálogo de productos</li>
+            <li>Botón de WhatsApp directo</li>
+            <li>Secciones ilimitadas</li>
+            <li>Panel de admin completo</li>
+            <li>Galería de imágenes</li>
+            <li>Soporte por 3 meses</li>
+          </ul>
+          <div class="plan-note">
+            <p><strong>Seña inicial:</strong> $21.000</p>
+            <p>Dominio y hosting aparte</p>
+          </div>
+          <a href="#contacto" class="btn btn-small">Elegir este plan</a>
+        </div>
+
+        <!-- PLAN PREMIUM -->
+        <div class="plan-card">
+          <h3>Premium</h3>
+          <div class="plan-price">$650.000</div>
+          <ul class="plan-features">
+            <li>Tienda online completa</li>
+            <li>Pagos con Mercado Pago</li>
+            <li>Envíos a domicilio</li>
+            <li>Panel de admin premium</li>
+            <li>Base de datos incluida</li>
+            <li>Control de stock</li>
+            <li>Soporte por 6 meses</li>
+          </ul>
+          <div class="plan-note">
+            <p><strong>Seña inicial:</strong> $21.000</p>
+            <p>Dominio .com por 1 año incluido</p>
+          </div>
+          <a href="#contacto" class="btn btn-small">Elegir este plan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTREGA Y FORMA DE TRABAJO -->
+    <section>
+      <h2>¿Cómo trabajamos?</h2>
+      <div class="entrega-forma-grid">
+        <div class="entrega-card">
+          <div class="card-icon">
+            <i class="fas fa-box-open"></i>
+          </div>
+          <h3>Entrega del Proyecto</h3>
+          <ul>
+            <li>Web publicada en Hostinger</li>
+            <li>Dominio con tu nombre</li>
+            <li>Configuración completa</li>
+            <li>Accesos entregados</li>
+            <li>Todo a tu nombre</li>
+            <li>Capacitación incluida</li>
+          </ul>
+        </div>
+        
+        <div class="forma-card">
+          <div class="card-icon">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h3>Forma de Trabajo</h3>
+          <ul>
+            <li><strong>Seña inicial:</strong> $21.000</li>
+            <li>Diseño 100% personalizado</li>
+            <li>Revisión de cada etapa</li>
+            <li>Modificaciones incluidas</li>
+            <li>Pago final al terminar</li>
+            <li>Soporte post-entrega</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-light);">
+        * El dominio y hosting se abonan aparte según el plan elegido.
+      </p>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contacto" id="contacto">
+      <h2>¿Listo para comenzar?</h2>
+      <p>Contactame y llevemos tu negocio al siguiente nivel</p>
+      
+      <div class="contacto-actions">
+        <a href="https://wa.me/5493764145766?text=Hola%20Facundo,%20quiero%20una%20página%20web%20para%20mi%20negocio" 
+           target="_blank" class="btn btn-whatsapp">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        
+        <a href="mailto:facu.esteche05@gmail.com?subject=Consulta%20por%20página%20web&body=Hola%20Facundo,%20me%20interesa%20tu%20servicio" 
+           class="btn btn-outline">
+          <i class="fas fa-envelope"></i> Email
+        </a>
+      </div>
+      
+      <div class="contacto-info">
+        <div class="location">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Posadas, Misiones - Argentina</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/facundo-jose-esteche-5468812b2/" target="_blank" class="social-link">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:facu.esteche05@gmail.com" class="social-link">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+      
+      
+      <p class="footer-text" style="margin-top: 0.5rem; font-size: 0.8rem;">
+        Dominio propio + página en Hostinger. Dominio y hosting aparte según plan.
+      </p>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <div class="floating-cta">
+    <a href="https://wa.me/5493764145766?text=Hola%20Facundo,%20quiero%20una%20página%20web%20para%20mi%20negocio" 
+       target="_blank" class="btn btn-whatsapp pulse" style="border-radius: 50px; padding: 1rem 1.5rem;">
+      <i class="fab fa-whatsapp"></i> Consultar
+    </a>
+  </div>
+
+  <!-- NAVEGACIÓN INFERIOR MÓVIL -->
+  <nav class="mobile-nav">
+    <a href="#top" class="nav-item active">
+      <div class="nav-icon">🏠</div>
+      <span>Inicio</span>
+    </a>
+    <a href="#planes" class="nav-item">
+      <div class="nav-icon">💰</div>
+      <span>Planes</span>
+    </a>
+    <a href="#contacto" class="nav-item">
+      <div class="nav-icon">📞</div>
+      <span>Contacto</span>
+    </a>
+  </nav>
+
+  <script>
+    // SCRIPT PARA MÓVIL
+    document.addEventListener('DOMContentLoaded', function() {
+      // Animación de elementos al hacer scroll
+      const fadeElements = document.querySelectorAll('.fade-in');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in');
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      fadeElements.forEach(el => observer.observe(el));
+      
+      // Navegación móvil activa
+      const navItems = document.querySelectorAll('.nav-item');
+      const sections = document.querySelectorAll('section');
+      
+      function setActiveNav() {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (scrollY >= (sectionTop - 100)) {
+            current = section.getAttribute('id') || 'top';
+          }
+        });
+        
+        navItems.forEach(item => {
+          item.classList.remove('active');
+          if (item.getAttribute('href') === `#${current}` || 
+              (current === 'top' && item.getAttribute('href') === '#top')) {
+            item.classList.add('active');
+          }
+        });
+      }
+      
+      window.addEventListener('scroll', setActiveNav);
+      
+      // Smooth scroll para enlaces internos
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          
+          const targetElement = targetId === '#top' ? 
+            document.body : document.querySelector(targetId);
+          
+          if (targetElement) {
+            window.scrollTo({
+              top: targetId === '#top' ? 0 : targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+      
+      // Efecto de toque en tarjetas
+      const cards = document.querySelectorAll('.feature-card, .plan-card');
+      cards.forEach(card => {
+        card.addEventListener('touchstart', function() {
+          this.style.transform = 'scale(0.98)';
+        });
+        
+        card.addEventListener('touchend', function() {
+          this.style.transform = 'scale(1)';
+        });
+      });
+      
+      // Detectar si es iOS para ajustes especiales
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIOS) {
+        document.body.classList.add('ios-device');
+      }
+      
+      // Evitar zoom en inputs en iOS
+      document.addEventListener('touchstart', function(e) {
+        if (e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+      
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', function(e) {
+        const now = (new Date()).getTime();
+        if (now - lastTouchEnd <= 300) {
+          e.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, false);
+      
+      // Botón flotante de WhatsApp con contador de clics
+      const whatsappBtn = document.querySelector('.floating-cta .btn');
+      let clickCount = 0;
+      
+      whatsappBtn.addEventListener('click', function() {
+        clickCount++;
+        if (clickCount === 3) {
+          // Si hace clic 3 veces, mostrar mensaje especial
+          alert('¡Gracias por tu interés! Te responderé en menos de 24 horas.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
